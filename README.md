@@ -21,6 +21,21 @@ Locally:
 uv run ip_server.py --port 8080
 ```
 
+## Run it with Docker
+
+No Python needed:
+
+```bash
+docker run --rm -p 3000:3000 ghcr.io/varunagnihotri/ip-test
+```
+
+With `-p`, Docker's bridge can hide the real peer, so direct requests may show up as the
+gateway (`172.17.0.1`). On Linux, use the host network to see the actual address:
+
+```bash
+docker run --rm --network host ghcr.io/varunagnihotri/ip-test --port 8080
+```
+
 ## Options
 
 | Flag     | Env    | Default | What it does                                        |
