@@ -15,6 +15,21 @@ npm start       # or: node server.js
 
 Express 5 is the only dependency.
 
+## Run it with Docker
+
+No Node needed, `podman` works the same way:
+
+```bash
+docker run --rm -p 3000:3000 ghcr.io/varunagnihotri/ip-test:node
+```
+
+With `-p`, direct requests may show up as the container network's gateway. On Linux, use
+the host network to see the actual address:
+
+```bash
+docker run --rm --network host -e PORT=8080 ghcr.io/varunagnihotri/ip-test:node
+```
+
 ## Options
 
 | Env    | Default | What it does                                 |
