@@ -21,19 +21,27 @@ Locally:
 uv run ip_server.py --port 8080
 ```
 
-## Run it with Docker
+## Run it with Docker or Podman
 
 No Python needed:
 
 ```bash
+# docker
 docker run --rm -p 3000:3000 ghcr.io/varunagnihotri/ip-test
+
+# podman
+podman run --rm -p 3000:3000 ghcr.io/varunagnihotri/ip-test
 ```
 
-With `-p`, Docker's bridge can hide the real peer, so direct requests may show up as the
-gateway (`172.17.0.1`). On Linux, use the host network to see the actual address:
+With `-p`, direct requests may show up as an address from the container network or your own
+machine instead of the real client. On Linux, use the host network to see the actual one:
 
 ```bash
+# docker
 docker run --rm --network host ghcr.io/varunagnihotri/ip-test --port 8080
+
+# podman
+podman run --rm --network host ghcr.io/varunagnihotri/ip-test --port 8080
 ```
 
 ## Options
